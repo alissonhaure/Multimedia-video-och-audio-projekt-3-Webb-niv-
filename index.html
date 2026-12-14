@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Multimedia & Canvas</title>
+</head>
+<body>
+
+  <!-- 1. Video och ljud med kontroller -->
+  <video width="300" controls>
+    <source src="video.mp4" type="video/mp4">
+    Din webbläsare stöder inte video.
+  </video>
+  <br>
+  <audio id="audio" controls>
+    <source src="ljud.mp3" type="audio/mpeg">
+    Din webbläsare stöder inte ljud.
+  </audio>
+
+  <!-- 2. Anpassad mediaspelare -->
+  <div>
+    <button id="playBtn" type="button">Play</button>
+    <button id="pauseBtn" type="button">Paus</button>
+    <label>Volym: <input id="volSlider" type="range" min="0" max="1" step="0.1" value="1"></label>
+  </div>
+
+  <!-- 3. Canvas API -->
+  <canvas id="c" width="120" height="120" style="border: 1px solid #000;">
+    En cirkel som byter färg mellan blå och röd.
+  </canvas>
+  <button id="btn" type="button">Byt färg</button>
+
+  <script>
+    const audio = document.querySelector('#audio');
+    document.querySelector('#playBtn').addEventListener('click', () => audio.play());
+    document.querySelector('#pauseBtn').addEventListener('click', () => audio.pause());
+    document.querySelector('#volSlider').addEventListener('input', (e) => audio.volume = e.target.value);
+
+    const ctx = document.querySelector('#c').getContext('2d');
+    let color = 'blue';
+
+    function draw() {
+      ctx.beginPath();
+      ctx.arc(60, 60, 35, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    draw();
+
+    document.querySelector('#btn').addEventListener('click', () => {
+      color = color === 'blue' ? 'red' : 'blue';
+      draw();
+    });
+  </script>
+
+</body>
+</html>
